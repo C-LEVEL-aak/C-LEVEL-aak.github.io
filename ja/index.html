@@ -8,7 +8,7 @@
 <meta property="og:title" content="WRRRMEOW ねこがどさっと">
 <meta property="og:description" content="9匹の猫を落として同じ猫を集めよう。もう一回落とす？それともここで魚をもらう？">
 <meta property="og:image" content="https://c-level-aak.github.io/img/ja_feature.png">
-<meta name="theme-color" content="#3c2c78">
+<meta name="theme-color" content="#241c3f">
 <link rel="icon" href="../img/icon.png">
 <link rel="alternate" hreflang="en" href="https://c-level-aak.github.io/">
 <link rel="alternate" hreflang="ko" href="https://c-level-aak.github.io/ko/">
@@ -18,17 +18,36 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<nav><a href="../#en" lang="en">English</a> <a href="../ko/" lang="ko">한국어</a> <a href="../ja/" lang="ja" aria-current="page">日本語</a> <a href="../th/" lang="th">ไทย</a> <a href="../zh/" lang="zh-Hant">繁體中文</a></nav>
 <main>
-<img class="hero" src="../img/ja_feature.png" width="1024" height="500" alt="WRRRMEOW ねこがどさっと">
+<section id="hero">
+<canvas id="back" aria-hidden="true"></canvas>
+<nav><a href="../#en" lang="en">English</a> <a href="../ko/" lang="ko">한국어</a> <a href="../ja/" lang="ja" aria-current="page">日本語</a> <a href="../th/" lang="th">ไทย</a> <a href="../zh/" lang="zh-Hant">繁體中文</a><button id="sound" type="button" aria-pressed="false">音を出す</button></nav>
+<div class="stage">
+<div class="side">
+<h1 class="logo"><img src="../img/ja_logo.png" width="166" height="56" style="--w: 166px" alt="WRRRMEOW ねこがどさっと"></h1>
+<p class="lead">9匹の猫を落として同じ猫を集めよう。もう一回落とす？それともここで魚をもらう？</p>
+<a class="get" href="https://play.google.com/store/apps/details?id=com.clevel.wrrrmeow&hl=ja">Google Playで入手</a>
+</div>
+<div class="game">
+<div class="top"><div id="odds" role="status" aria-describedby="what"></div><div id="what">同じ猫が出る確率</div></div>
+<div id="board"></div>
+<div class="under">
+<div id="pay" role="group" aria-label="集めた猫の数と魚"><span>2<b>15</b></span><span>3<b>35</b></span><span>4<b>60</b></span><span>5<b>95</b></span><span>6<b>160</b></span><span>7<b>300</b></span><span>8<b>800</b></span><span>9<b>3000</b></span></div>
+<div class="row" id="round"><button id="more" type="button" disabled>もう一回<b></b></button><button id="keep" type="button" disabled>もらう<b></b></button></div>
+<div class="row" id="again-row"><button id="again" type="button" hidden>もう一回遊ぶ</button></div>
+</div>
+</div>
+</div>
+</section>
 <div class="text">
-<h1>9匹の猫を落として同じ猫を集めよう。もう一回落とす？それともここで魚をもらう？</h1>
 <p>9匹の猫がどさっと落ちてきます。いちばん多い猫はその場に残り、ほかの猫はもう一回落とせます。</p>
 <p>同じ猫が1匹でも来れば魚が増えます。1匹も来ないと、集めた魚に逃げられます。もう一回落とすか、ここで魚をもらうか。毎回どちらかを選びます。</p>
-<a class="get" href="https://play.google.com/store/apps/details?id=com.clevel.wrrrmeow&hl=ja">Google Playで入手</a>
 </div>
 <div class="shots"><div><img src="../img/ja_1.png" width="1080" height="1920" alt=""><img src="../img/ja_2.png" width="1080" height="1920" alt=""><img src="../img/ja_3.png" width="1080" height="1920" alt=""><img src="../img/ja_4.png" width="1080" height="1920" alt=""></div></div>
 </main>
 <footer><a href="https://docs.google.com/document/d/e/2PACX-1vTLsAJXQa78ZqYKqiRAvhS4KD8ovOaJd-jm5gmlGlBXKtptmcI0YQb8AEzZsyhP2I-tZKWtq700lLH1/pub">プライバシーポリシー</a></footer>
+<canvas id="front" aria-hidden="true"></canvas>
+<script>window.WORDS = {"nine": "9匹！", "miss": "逃げられた", "on": "音を出す", "off": "音を消す"}; window.ART = "../img/cats.png";</script>
+<script src="../play.js"></script>
 </body>
 </html>

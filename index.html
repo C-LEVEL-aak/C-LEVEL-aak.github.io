@@ -8,7 +8,7 @@
 <meta property="og:title" content="WRRRMEOW: Cat Drop">
 <meta property="og:description" content="Drop nine cats and match the same ones. Drop again, or keep your fish?">
 <meta property="og:image" content="https://c-level-aak.github.io/img/en_feature.png">
-<meta name="theme-color" content="#3c2c78">
+<meta name="theme-color" content="#241c3f">
 <link rel="icon" href="img/icon.png">
 <link rel="alternate" hreflang="en" href="https://c-level-aak.github.io/">
 <link rel="alternate" hreflang="ko" href="https://c-level-aak.github.io/ko/">
@@ -21,17 +21,36 @@ if (location.hash !== "#en") { const l = (navigator.language || "").slice(0, 2);
 </script>
 </head>
 <body>
-<nav><a href="#en" lang="en" aria-current="page">English</a> <a href="ko/" lang="ko">한국어</a> <a href="ja/" lang="ja">日本語</a> <a href="th/" lang="th">ไทย</a> <a href="zh/" lang="zh-Hant">繁體中文</a></nav>
 <main>
-<img class="hero" src="img/en_feature.png" width="1024" height="500" alt="WRRRMEOW: Cat Drop">
+<section id="hero">
+<canvas id="back" aria-hidden="true"></canvas>
+<nav><a href="#en" lang="en" aria-current="page">English</a> <a href="ko/" lang="ko">한국어</a> <a href="ja/" lang="ja">日本語</a> <a href="th/" lang="th">ไทย</a> <a href="zh/" lang="zh-Hant">繁體中文</a><button id="sound" type="button" aria-pressed="false">Sound on</button></nav>
+<div class="stage">
+<div class="side">
+<h1 class="logo"><img src="img/en_logo.png" width="166" height="56" style="--w: 166px" alt="WRRRMEOW: Cat Drop"></h1>
+<p class="lead">Drop nine cats and match the same ones. Drop again, or keep your fish?</p>
+<a class="get" href="https://play.google.com/store/apps/details?id=com.clevel.wrrrmeow&hl=en">Get it on Google Play</a>
+</div>
+<div class="game">
+<div class="top"><div id="odds" role="status" aria-describedby="what"></div><div id="what">Chance of another match</div></div>
+<div id="board"></div>
+<div class="under">
+<div id="pay" role="group" aria-label="Fish for matching cats"><span>2<b>15</b></span><span>3<b>35</b></span><span>4<b>60</b></span><span>5<b>95</b></span><span>6<b>160</b></span><span>7<b>300</b></span><span>8<b>800</b></span><span>9<b>3000</b></span></div>
+<div class="row" id="round"><button id="more" type="button" disabled>Drop again<b></b></button><button id="keep" type="button" disabled>Keep<b></b></button></div>
+<div class="row" id="again-row"><button id="again" type="button" hidden>Play again</button></div>
+</div>
+</div>
+</div>
+</section>
 <div class="text">
-<h1>Drop nine cats and match the same ones. Drop again, or keep your fish?</h1>
 <p>Nine cats come tumbling down. The cat you have the most of stays put, and you can drop the rest again.</p>
 <p>If even one more match lands, you earn more fish. If none do, the fish you built up get away. So every turn is a choice: drop again, or keep what you have?</p>
-<a class="get" href="https://play.google.com/store/apps/details?id=com.clevel.wrrrmeow&hl=en">Get it on Google Play</a>
 </div>
 <div class="shots"><div><img src="img/en_1.png" width="1080" height="1920" alt=""><img src="img/en_2.png" width="1080" height="1920" alt=""><img src="img/en_3.png" width="1080" height="1920" alt=""><img src="img/en_4.png" width="1080" height="1920" alt=""></div></div>
 </main>
 <footer><a href="https://docs.google.com/document/d/e/2PACX-1vTLsAJXQa78ZqYKqiRAvhS4KD8ovOaJd-jm5gmlGlBXKtptmcI0YQb8AEzZsyhP2I-tZKWtq700lLH1/pub">Privacy policy</a></footer>
+<canvas id="front" aria-hidden="true"></canvas>
+<script>window.WORDS = {"nine": "NINE CATS!", "miss": "They got away", "on": "Sound on", "off": "Sound off"}; window.ART = "img/cats.png";</script>
+<script src="play.js"></script>
 </body>
 </html>

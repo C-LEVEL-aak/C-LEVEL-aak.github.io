@@ -8,7 +8,7 @@
 <meta property="og:title" content="WRRRMEOW แมวร่วงกราว">
 <meta property="og:description" content="เทแมวเก้าตัวแล้วสะสมแมวที่เหมือนกัน จะเทอีกครั้งหรือเก็บปลาไว้ดี">
 <meta property="og:image" content="https://c-level-aak.github.io/img/th_feature.png">
-<meta name="theme-color" content="#3c2c78">
+<meta name="theme-color" content="#241c3f">
 <link rel="icon" href="../img/icon.png">
 <link rel="alternate" hreflang="en" href="https://c-level-aak.github.io/">
 <link rel="alternate" hreflang="ko" href="https://c-level-aak.github.io/ko/">
@@ -18,17 +18,36 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<nav><a href="../#en" lang="en">English</a> <a href="../ko/" lang="ko">한국어</a> <a href="../ja/" lang="ja">日本語</a> <a href="../th/" lang="th" aria-current="page">ไทย</a> <a href="../zh/" lang="zh-Hant">繁體中文</a></nav>
 <main>
-<img class="hero" src="../img/th_feature.png" width="1024" height="500" alt="WRRRMEOW แมวร่วงกราว">
+<section id="hero">
+<canvas id="back" aria-hidden="true"></canvas>
+<nav><a href="../#en" lang="en">English</a> <a href="../ko/" lang="ko">한국어</a> <a href="../ja/" lang="ja">日本語</a> <a href="../th/" lang="th" aria-current="page">ไทย</a> <a href="../zh/" lang="zh-Hant">繁體中文</a><button id="sound" type="button" aria-pressed="false">เปิดเสียง</button></nav>
+<div class="stage">
+<div class="side">
+<h1 class="logo"><img src="../img/th_logo.png" width="166" height="56" style="--w: 166px" alt="WRRRMEOW แมวร่วงกราว"></h1>
+<p class="lead">เทแมวเก้าตัวแล้วสะสมแมวที่เหมือนกัน จะเทอีกครั้งหรือเก็บปลาไว้ดี</p>
+<a class="get" href="https://play.google.com/store/apps/details?id=com.clevel.wrrrmeow&hl=th">ดาวน์โหลดใน Google Play</a>
+</div>
+<div class="game">
+<div class="top"><div id="odds" role="status" aria-describedby="what"></div><div id="what">โอกาสได้แมวเหมือนกัน</div></div>
+<div id="board"></div>
+<div class="under">
+<div id="pay" role="group" aria-label="จำนวนแมวและปลา"><span>2<b>15</b></span><span>3<b>35</b></span><span>4<b>60</b></span><span>5<b>95</b></span><span>6<b>160</b></span><span>7<b>300</b></span><span>8<b>800</b></span><span>9<b>3000</b></span></div>
+<div class="row" id="round"><button id="more" type="button" disabled>เทอีกครั้ง<b></b></button><button id="keep" type="button" disabled>เก็บปลา<b></b></button></div>
+<div class="row" id="again-row"><button id="again" type="button" hidden>เล่นอีกครั้ง</button></div>
+</div>
+</div>
+</div>
+</section>
 <div class="text">
-<h1>เทแมวเก้าตัวแล้วสะสมแมวที่เหมือนกัน จะเทอีกครั้งหรือเก็บปลาไว้ดี</h1>
 <p>แมวเก้าตัวร่วงลงมาพร้อมกัน แมวที่มีมากที่สุดจะอยู่ที่เดิม ส่วนที่เหลือเทใหม่ได้</p>
 <p>ถ้าแมวตัวเดิมมาเพิ่มแม้แต่ตัวเดียว ปลาจะเพิ่มขึ้น ถ้าไม่มาเลย ปลาที่สะสมไว้จะหลุดไป ทุกตาจึงต้องเลือกว่าจะเทอีกครั้งหรือเก็บปลาไว้</p>
-<a class="get" href="https://play.google.com/store/apps/details?id=com.clevel.wrrrmeow&hl=th">ดาวน์โหลดใน Google Play</a>
 </div>
 <div class="shots"><div><img src="../img/th_1.png" width="1080" height="1920" alt=""><img src="../img/th_2.png" width="1080" height="1920" alt=""><img src="../img/th_3.png" width="1080" height="1920" alt=""><img src="../img/th_4.png" width="1080" height="1920" alt=""></div></div>
 </main>
 <footer><a href="https://docs.google.com/document/d/e/2PACX-1vTLsAJXQa78ZqYKqiRAvhS4KD8ovOaJd-jm5gmlGlBXKtptmcI0YQb8AEzZsyhP2I-tZKWtq700lLH1/pub">นโยบายความเป็นส่วนตัว</a></footer>
+<canvas id="front" aria-hidden="true"></canvas>
+<script>window.WORDS = {"nine": "เก้าตัว!", "miss": "หนีไปแล้ว", "on": "เปิดเสียง", "off": "ปิดเสียง"}; window.ART = "../img/cats.png";</script>
+<script src="../play.js"></script>
 </body>
 </html>
